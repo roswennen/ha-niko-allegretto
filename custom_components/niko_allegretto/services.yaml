@@ -1,0 +1,16 @@
+recall_preset: &preset
+  target:
+    entity:
+      integration: niko_allegretto
+      domain: media_player
+  fields:
+    preset:
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 16
+          mode: box
+
+store_preset: *preset

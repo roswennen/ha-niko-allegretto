@@ -1,0 +1,144 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Deze seriële poort wordt al gebruikt voor een versterker",
+      "reconfigure_successful": "De seriële poort is gewijzigd"
+    },
+    "error": {
+      "cannot_connect": "De seriële poort kan niet geopend worden",
+      "no_reply": "De poort werkt, maar de versterker antwoordt niet. Controleer de kabel en de netspanning van de versterker",
+      "unknown": "Onverwachte fout"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "device": "Poort"
+        },
+        "data_description": {
+          "device": "Seriële poort die verbonden is met COM 1 (RS-232) of COM 2 (RS-485) van de versterker"
+        },
+        "description": "Verbind de versterker eerst met een seriële poort."
+      },
+      "reconfigure": {
+        "data": {
+          "device": "Poort"
+        },
+        "data_description": {
+          "device": "Seriële poort die verbonden is met COM 1 (RS-232) of COM 2 (RS-485) van de versterker"
+        },
+        "description": "Kies een andere seriële poort voor de versterker."
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "duplicate_source": "Elke bron heeft een andere naam nodig"
+    },
+    "step": {
+      "init": {
+        "title": "Bronnen",
+        "description": "Geef de bronnen die op de versterker aangesloten zijn een naam. Laat een veld leeg om het nummer van de ingang te gebruiken.",
+        "data": {
+          "source_1": "Bron 1",
+          "source_2": "Bron 2",
+          "source_3": "Bron 3",
+          "source_4": "Bron 4",
+          "source_5": "Bron 5",
+          "source_6": "Bron 6",
+          "source_7": "Bron 7",
+          "source_8": "Bron 8"
+        }
+      }
+    }
+  },
+  "device": {
+    "zone": {
+      "name": "Zone {zone}"
+    }
+  },
+  "entity": {
+    "media_player": {
+      "zone": {
+        "state_attributes": {
+          "source": {
+            "state": {
+              "source_1": "Bron 1",
+              "source_2": "Bron 2",
+              "source_3": "Bron 3",
+              "source_4": "Bron 4",
+              "source_5": "Bron 5",
+              "source_6": "Bron 6",
+              "source_7": "Bron 7",
+              "source_8": "Bron 8",
+              "microphone": "Microfoon"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "balance": {
+        "name": "Balans"
+      },
+      "bass": {
+        "name": "Lage tonen"
+      },
+      "input_gain": {
+        "name": "Voorversterking ingang {source}"
+      },
+      "microphone_gain": {
+        "name": "Voorversterking microfoon"
+      },
+      "microphone_volume": {
+        "name": "Microfoonvolume"
+      },
+      "treble": {
+        "name": "Hoge tonen"
+      }
+    },
+    "switch": {
+      "microphone_call": {
+        "name": "Microfoonoproep"
+      },
+      "power": {
+        "name": "Voeding"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "De versterker heeft de opdracht niet uitgevoerd: {error}"
+    },
+    "unknown_source": {
+      "message": "Onbekende bron: {source}"
+    },
+    "update_failed": {
+      "message": "De versterker kan niet uitgelezen worden: {error}"
+    },
+    "zone_off": {
+      "message": "Zone {zone} staat uit. De versterker aanvaardt deze opdracht enkel voor een zone die aan staat"
+    }
+  },
+  "services": {
+    "recall_preset": {
+      "name": "Preset oproepen",
+      "description": "Roept een preset op in een zone.",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "Nummer van de preset die opgeroepen wordt."
+        }
+      }
+    },
+    "store_preset": {
+      "name": "Preset opslaan",
+      "description": "Slaat de huidige toestand van een zone op in een preset. Dit overschrijft de preset.",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "Nummer van de preset die overschreven wordt."
+        }
+      }
+    }
+  }
+}

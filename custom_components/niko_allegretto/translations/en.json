@@ -1,0 +1,144 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This serial port is already in use by an amplifier",
+      "reconfigure_successful": "The serial port was changed"
+    },
+    "error": {
+      "cannot_connect": "Failed to open the serial port",
+      "no_reply": "The port works, but the amplifier does not answer. Check the cable and the mains power of the amplifier",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "device": "Port"
+        },
+        "data_description": {
+          "device": "Serial port that is connected to COM 1 (RS-232) or COM 2 (RS-485) of the amplifier"
+        },
+        "description": "Connect the amplifier to a serial port first."
+      },
+      "reconfigure": {
+        "data": {
+          "device": "Port"
+        },
+        "data_description": {
+          "device": "Serial port that is connected to COM 1 (RS-232) or COM 2 (RS-485) of the amplifier"
+        },
+        "description": "Choose another serial port for the amplifier."
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "duplicate_source": "Every source needs a different name"
+    },
+    "step": {
+      "init": {
+        "title": "Sources",
+        "description": "Name the sources that are connected to the amplifier. Leave a field empty to use the number of the input.",
+        "data": {
+          "source_1": "Source 1",
+          "source_2": "Source 2",
+          "source_3": "Source 3",
+          "source_4": "Source 4",
+          "source_5": "Source 5",
+          "source_6": "Source 6",
+          "source_7": "Source 7",
+          "source_8": "Source 8"
+        }
+      }
+    }
+  },
+  "device": {
+    "zone": {
+      "name": "Zone {zone}"
+    }
+  },
+  "entity": {
+    "media_player": {
+      "zone": {
+        "state_attributes": {
+          "source": {
+            "state": {
+              "source_1": "Source 1",
+              "source_2": "Source 2",
+              "source_3": "Source 3",
+              "source_4": "Source 4",
+              "source_5": "Source 5",
+              "source_6": "Source 6",
+              "source_7": "Source 7",
+              "source_8": "Source 8",
+              "microphone": "Microphone"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "balance": {
+        "name": "Balance"
+      },
+      "bass": {
+        "name": "Bass"
+      },
+      "input_gain": {
+        "name": "Input {source} gain"
+      },
+      "microphone_gain": {
+        "name": "Microphone gain"
+      },
+      "microphone_volume": {
+        "name": "Microphone volume"
+      },
+      "treble": {
+        "name": "Treble"
+      }
+    },
+    "switch": {
+      "microphone_call": {
+        "name": "Microphone call"
+      },
+      "power": {
+        "name": "Power"
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The amplifier did not carry out the command: {error}"
+    },
+    "unknown_source": {
+      "message": "Unknown source: {source}"
+    },
+    "update_failed": {
+      "message": "Failed to read the amplifier: {error}"
+    },
+    "zone_off": {
+      "message": "Zone {zone} is off. The amplifier only accepts this command for a zone that is on"
+    }
+  },
+  "services": {
+    "recall_preset": {
+      "name": "Recall preset",
+      "description": "Recalls a preset in a zone.",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "Number of the preset to recall."
+        }
+      }
+    },
+    "store_preset": {
+      "name": "Store preset",
+      "description": "Stores the current state of a zone in a preset. This overwrites the preset.",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "Number of the preset to overwrite."
+        }
+      }
+    }
+  }
+}

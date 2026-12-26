@@ -1,0 +1,41 @@
+[project]
+name = "ha-niko-allegretto"
+version = "0.1.0"
+description = "Home Assistant integration for the Niko Allegretto A44 and A88 audio systems"
+requires-python = ">=3.14.2"
+
+[dependency-groups]
+dev = [
+  "mypy",
+  "pytest-cov",
+  "pytest-homeassistant[bluetooth]==2026.12.3",
+  "ruff",
+  "serialx>=1.15.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["A", "ASYNC", "B", "BLE", "C4", "C90", "D", "E", "F", "FURB", "G", "I", "N", "PERF", "PL", "PT", "RET", "RUF", "SIM", "TRY", "UP", "W"]
+ignore = ["D203", "D213", "E501", "PLR0913", "PLR0917", "PLR2004", "TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["FBT", "SLF"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+combine-as-imports = true
+split-on-trailing-comma = false
+known-first-party = ["homeassistant", "pytest_homeassistant"]

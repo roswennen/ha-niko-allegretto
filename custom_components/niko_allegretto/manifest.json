@@ -1,0 +1,16 @@
+{
+  "domain": "niko_allegretto",
+  "name": "Niko Allegretto",
+  "categories": ["media_entertainment.speakers_audio"],
+  "codeowners": ["@roswennen"],
+  "config_flow": true,
+  "connectivity": ["serial"],
+  "dependencies": ["usb"],
+  "documentation": "https://github.com/roswennen/ha-niko-allegretto",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/roswennen/ha-niko-allegretto/issues",
+  "loggers": ["custom_components.niko_allegretto"],
+  "requirements": ["serialx>=1.15.1"],
+  "version": "0.1.0"
+}

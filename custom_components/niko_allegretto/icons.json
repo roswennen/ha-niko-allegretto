@@ -1,0 +1,23 @@
+{
+  "entity": {
+    "number": {
+      "balance": { "default": "mdi:pan-horizontal" },
+      "bass": { "default": "mdi:speaker" },
+      "input_gain": { "default": "mdi:audio-input-rca" },
+      "microphone_gain": { "default": "mdi:microphone-settings" },
+      "microphone_volume": { "default": "mdi:microphone" },
+      "treble": { "default": "mdi:music-clef-treble" }
+    },
+    "switch": {
+      "microphone_call": {
+        "default": "mdi:bullhorn-variant",
+        "state": { "off": "mdi:bullhorn-variant-outline" }
+      },
+      "power": { "default": "mdi:power" }
+    }
+  },
+  "services": {
+    "recall_preset": { "service": "mdi:playlist-play" },
+    "store_preset": { "service": "mdi:content-save" }
+  }
+}
