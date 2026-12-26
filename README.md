@@ -8,7 +8,7 @@ This integration is not made or supported by Niko.
 
 | Device | Zones | Sources | Status |
 |---|---|---|---|
-| Allegretto A44 | 4 | 4 | Tested |
+| Allegretto A44 | 4 | 4 | Tested over COM 1, except the presets and the microphone |
 | Allegretto A88 | 8 | 8 | Built from the documentation, not tested |
 
 ## What you need
@@ -20,11 +20,19 @@ This integration is not made or supported by Niko.
 
 A serial port on the network works too. Enter its address as the port, such as `socket://192.0.2.10:4999`.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-1. In HACS, open the menu, choose **Custom repositories** and add this repository as an **Integration**.
-2. Download **Niko Allegretto** and restart Home Assistant.
-3. Go to **Settings > Devices & services > Add integration** and choose **Niko Allegretto**.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roswennen&repository=ha-niko-allegretto&category=integration)
+
+Select the button above, or choose **Add from link** in the Marketplace and enter the address of this repository. You need to be an administrator and have a GitHub account connected to the Marketplace. Then install **Niko Allegretto**.
+<!-- ha-marketplace:exclude-end -->
+
+## Setup
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=niko_allegretto)
+
+Go to **Settings > Devices & services > Add integration** and choose **Niko Allegretto**.
 
 | Field | Description |
 |---|---|
@@ -110,8 +118,9 @@ For more detail, choose **Enable debug logging** in the menu of the integration.
 ## Removal
 
 1. Go to **Settings > Devices & services > Niko Allegretto** and choose **Delete** in the menu.
-2. Remove the download in HACS and restart Home Assistant.
+2. Remove **Niko Allegretto** in the Marketplace and restart Home Assistant.
 
+<!-- ha-marketplace:exclude-start -->
 ## Development
 
 The protocol is in [`allegretto`](custom_components/niko_allegretto/allegretto), which does not depend on Home Assistant.
@@ -120,6 +129,7 @@ The protocol is in [`allegretto`](custom_components/niko_allegretto/allegretto),
 uv sync --no-install-project
 uv run --no-project pytest
 ```
+<!-- ha-marketplace:exclude-end -->
 
 ## License
 
