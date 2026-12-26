@@ -83,8 +83,8 @@
       "bass": {
         "name": "Lage tonen"
       },
-      "input_gain": {
-        "name": "Voorversterking ingang {source}"
+      "gain": {
+        "name": "Voorversterking"
       },
       "microphone_gain": {
         "name": "Voorversterking microfoon"

@@ -34,12 +34,13 @@ async def test_entities(hass: HomeAssistant, loaded_entry: MockConfigEntry) -> N
     entries = er.async_entries_for_config_entry(
         er.async_get(hass), loaded_entry.entry_id
     )
-    assert len(entries) == 4 * (1 + 4 + 1) + 5 + 1
+    assert len(entries) == 4 * (1 + 5 + 1) + 1 + 1
     assert all(hass.states.get(entry.entity_id) for entry in entries)
     assert {entry.entity_id for entry in entries if "zone_1" in entry.entity_id} == {
         ZONE_1,
         "number.allegretto_a44_zone_1_balance",
         "number.allegretto_a44_zone_1_bass",
+        "number.allegretto_a44_zone_1_gain",
         "number.allegretto_a44_zone_1_microphone_volume",
         "number.allegretto_a44_zone_1_treble",
         "switch.allegretto_a44_zone_1_microphone_call",
@@ -171,7 +172,7 @@ async def test_tone_and_balance(
 @pytest.mark.parametrize(
     ("number", "before", "value", "parameter", "index", "raw"),
     [
-        ("a44_input_3_gain", "16", 30, "A", 3, 15),
+        ("a44_zone_3_gain", "16", 30, "A", 3, 15),
         ("a44_microphone_gain", "30", 4, "9", 1, 2),
         ("a44_zone_2_microphone_volume", "79", 5, "B", 2, 5),
     ],
@@ -244,7 +245,7 @@ async def test_presets(
     ("action", "entity_id", "data"),
     [
         ("media_player.turn_on", ZONE_1, {}),
-        ("number.set_value", "number.allegretto_a44_input_1_gain", {"value": 2}),
+        ("number.set_value", "number.allegretto_a44_zone_1_gain", {"value": 2}),
     ],
 )
 async def test_command_fails(

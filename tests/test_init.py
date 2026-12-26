@@ -131,4 +131,4 @@ async def test_diagnostics(
     assert diagnostics["data"] == {"device": "**REDACTED**"}
     assert diagnostics["model"] == "A44"
     assert diagnostics["state"]["zones"]["1"]["volume"] == 40
-    assert diagnostics["settings"]["input_gain"] == {"1": 0, "2": 0, "3": 16, "4": 0}
+    assert diagnostics["settings"]["gain"] == {"1": 0, "2": 0, "3": 16, "4": 0}

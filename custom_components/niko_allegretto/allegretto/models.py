@@ -57,6 +57,6 @@ class AmplifierState:
 class AmplifierSettings:
     """Installer settings, which only change over the serial connection."""
 
-    input_gain: dict[int, int]
+    gain: dict[int, int]
     microphone_gain: int
     microphone_volume: dict[int, int]

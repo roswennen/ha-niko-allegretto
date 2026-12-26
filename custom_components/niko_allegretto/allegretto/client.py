@@ -172,9 +172,9 @@ class AllegrettoClient:
     async def read_settings(self) -> AmplifierSettings:
         """Read the installer settings."""
         return AmplifierSettings(
-            input_gain={
-                source: await self._read_parameter("A", source) * GAIN_STEP
-                for source in range(1, self.model.sources + 1)
+            gain={
+                zone: await self._read_parameter("A", zone) * GAIN_STEP
+                for zone in range(1, self.model.zones + 1)
             },
             microphone_gain=await self._read_parameter("9") * GAIN_STEP,
             microphone_volume={
@@ -268,9 +268,13 @@ class AllegrettoClient:
         mask = sum(1 << (zone - 1) for zone in zones)
         await self._change(self._encode("CAL", value=f"{mask:02X}"), done)
 
-    async def set_input_gain(self, source: int, gain: int) -> None:
-        """Set the gain (0 to 30 dB) of an input."""
-        await self._change_parameter("A", gain // GAIN_STEP, source)
+    async def set_gain(self, zone: int, gain: int) -> None:
+        """Set the gain (0 to 30 dB) of a zone.
+
+        The documentation says that this is the gain of an input. On a real A44
+        it changes the zone, whatever source the zone plays.
+        """
+        await self._change_parameter("A", gain // GAIN_STEP, zone)
 
     async def set_microphone_gain(self, gain: int) -> None:
         """Set the gain (0 to 30 dB) of the microphone input."""

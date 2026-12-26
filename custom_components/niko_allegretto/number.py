@@ -81,13 +81,11 @@ def _gain_description(
     key: str,
     value_fn: Callable[[AmplifierSettings], int],
     set_fn: Callable[[AllegrettoClient, int], Awaitable[None]],
-    placeholders: dict[str, str] | None = None,
 ) -> SettingDescription:
-    """Describe the gain of an input."""
+    """Describe a gain."""
     return SettingDescription(
         key=key,
-        translation_key="input_gain" if placeholders else key,
-        translation_placeholders=placeholders,
+        translation_key=key,
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
         native_min_value=0,
@@ -106,13 +104,12 @@ MICROPHONE_GAIN = _gain_description(
 )
 
 
-def _input_gain(source: int) -> SettingDescription:
-    """Describe the gain of a line input."""
+def _gain(zone: int) -> SettingDescription:
+    """Describe the gain of a zone."""
     return _gain_description(
-        f"input_gain_{source}",
-        lambda settings: settings.input_gain[source],
-        lambda client, value: client.set_input_gain(source, value),
-        {"source": str(source)},
+        "gain",
+        lambda settings: settings.gain[zone],
+        lambda client, value: client.set_gain(zone, value),
     )
 
 
@@ -138,20 +135,15 @@ async def async_setup_entry(
 ) -> None:
     """Set up the numbers."""
     coordinator = entry.runtime_data
-    entities: list[NumberEntity] = [
-        AllegrettoSetting(coordinator, description)
-        for description in (
-            *map(_input_gain, coordinator.settings.input_gain),
-            MICROPHONE_GAIN,
-        )
-    ]
+    entities: list[NumberEntity] = [AllegrettoSetting(coordinator, MICROPHONE_GAIN)]
     for zone in coordinator.data.zones:
         entities.extend(
             AllegrettoZoneNumber(coordinator, zone, description)
             for description in ZONE_NUMBERS
         )
-        entities.append(
-            AllegrettoZoneSetting(coordinator, zone, _microphone_volume(zone))
+        entities.extend(
+            AllegrettoZoneSetting(coordinator, zone, description)
+            for description in (_gain(zone), _microphone_volume(zone))
         )
     async_add_entities(entities)
 

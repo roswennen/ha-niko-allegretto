@@ -3,7 +3,7 @@
     "number": {
       "balance": { "default": "mdi:pan-horizontal" },
       "bass": { "default": "mdi:speaker" },
-      "input_gain": { "default": "mdi:audio-input-rca" },
+      "gain": { "default": "mdi:amplifier" },
       "microphone_gain": { "default": "mdi:microphone-settings" },
       "microphone_volume": { "default": "mdi:microphone" },
       "treble": { "default": "mdi:music-clef-treble" }

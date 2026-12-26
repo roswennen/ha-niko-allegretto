@@ -83,8 +83,8 @@
       "bass": {
         "name": "Bass"
       },
-      "input_gain": {
-        "name": "Input {source} gain"
+      "gain": {
+        "name": "Gain"
       },
       "microphone_gain": {
         "name": "Microphone gain"

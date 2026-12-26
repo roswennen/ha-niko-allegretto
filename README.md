@@ -48,7 +48,7 @@ Every zone is a separate device, so you can put it in its own area.
 | Microphone call | Zone | Plays the microphone in the zone. The zone then returns to what it did before. Disabled by default |
 | Microphone volume | Zone | 0 to 99. Disabled by default |
 | Power | Amplifier | Turning this off turns off every zone |
-| Input gain | Amplifier | 0 to 30 dB. Disabled by default |
+| Gain | Zone | 0 to 30 dB. Disabled by default. The documentation of Niko calls this the gain of an input, but on a real A44 it belongs to the zone |
 | Microphone gain | Amplifier | 0 to 30 dB. Disabled by default |
 
 ### Actions
