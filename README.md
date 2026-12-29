@@ -23,9 +23,14 @@ A serial port on the network works too. Enter its address as the port, such as `
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roswennen&repository=ha-niko-allegretto&category=integration)
+You need to be an administrator and have a GitHub account connected to the Marketplace.
 
-Select the button above, or choose **Add from link** in the Marketplace and enter the address of this repository. You need to be an administrator and have a GitHub account connected to the Marketplace. Then install **Niko Allegretto**.
+1. Open the Marketplace in Home Assistant and search for **Niko Allegretto**.
+2. Install it and restart Home Assistant.
+
+If the search does not find it, add this repository yourself. Select the button below, or choose **Add from link** in the Marketplace and enter the address of this repository.
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=roswennen&repository=ha-niko-allegretto&category=integration)
 <!-- ha-marketplace:exclude-end -->
 
 ## Setup
